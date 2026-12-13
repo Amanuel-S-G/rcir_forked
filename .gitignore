@@ -1,1 +1,12 @@
 .vscode/
+*.jpg
+.gitignore
+*.mat
+*.pyc
+*.out
+*.err
+*.txt
+*.log
+*.yaml
+*.ckpt
+*.csv

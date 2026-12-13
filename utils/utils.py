@@ -108,7 +108,8 @@ def find_nn(q_mu, db_mu, num_nn, device=''):
         # print('Using GPU')
         res = faiss.StandardGpuResources()
         flat_config = faiss.GpuIndexFlatConfig()
-        flat_config.device = 2
+        #flat_config.device = 2
+        flat_config.device = int(os.environ.get("LOCAL_RANK", 0)) # This selects GPU 0 for a one-GPU job while remaining compatible with future distributed runs
         faiss_index = faiss.GpuIndexFlatL2(res, q_mu.shape[1], flat_config)
     elif device == 'cpu':
         # print('Using GPU')
